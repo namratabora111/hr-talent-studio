@@ -1,0 +1,1908 @@
+# Generated from FastAPI app. Do not edit by hand — run scripts/export_openapi.py.
+openapi: 3.1.0
+info:
+  title: EatClub Talent Studio API
+  description: 'EatClub Talent Studio API. Human-in-the-loop recruitment workflow:
+
+
+    1. JD optimization
+
+    2. Resume screening
+
+    3. Interview kit
+
+    4. Hiring decision
+
+    5. Onboarding plan
+
+
+    All write actions require an actor identity (`X-Actor-Id`, `X-Actor-Role`). Reject and override actions require a non-empty
+    reason and produce audit timeline events.'
+  version: 0.1.0
+paths:
+  /healthz:
+    get:
+      tags:
+      - meta
+      summary: Liveness probe.
+      operationId: healthz_healthz_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties:
+                  type: string
+                type: object
+                title: Response Healthz Healthz Get
+  /api/v1/jd/optimize:
+    post:
+      tags:
+      - jd
+      summary: Optimize a rough JD draft and surface bias flags + scorecard.
+      operationId: optimize_jd_api_v1_jd_optimize_post
+      parameters:
+      - name: X-Actor-Id
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Actor-Id
+      - name: X-Actor-Role
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Actor-Role
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JdOptimizeRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JdOptimizeResponse'
+        '502':
+          description: Model produced invalid output.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/screening/run:
+    post:
+      tags:
+      - screening
+      summary: Queue a multi-candidate screening job. Returns job_id for polling.
+      operationId: run_screening_api_v1_screening_run_post
+      parameters:
+      - name: X-Actor-Id
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Actor-Id
+      - name: X-Actor-Role
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Actor-Role
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScreeningRunRequest'
+      responses:
+        '202':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScreeningJobAcceptedResponse'
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/screening/{job_id}:
+    get:
+      tags:
+      - screening
+      summary: Poll the status (and final result) of a screening job.
+      operationId: get_screening_status_api_v1_screening__job_id__get
+      parameters:
+      - name: job_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Job Id
+      - name: X-Actor-Id
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Actor-Id
+      - name: X-Actor-Role
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Actor-Role
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScreeningJobStatusResponse'
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/interview-kit/generate:
+    post:
+      tags:
+      - interview-kit
+      summary: Generate or regenerate an interview kit (questions, rubric, emails).
+      operationId: generate_interview_kit_api_v1_interview_kit_generate_post
+      parameters:
+      - name: X-Actor-Id
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Actor-Id
+      - name: X-Actor-Role
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Actor-Role
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InterviewKitGenerateRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InterviewKitGenerateResponse'
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '502':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Gateway
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/hiring-decision/synthesize:
+    post:
+      tags:
+      - hiring-decision
+      summary: Synthesize a hiring decision recommendation from panel notes + prior artifacts.
+      operationId: synthesize_decision_api_v1_hiring_decision_synthesize_post
+      parameters:
+      - name: X-Actor-Id
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Actor-Id
+      - name: X-Actor-Role
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Actor-Role
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HiringDecisionSynthesizeRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HiringDecisionSynthesizeResponse'
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '502':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Gateway
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/onboarding/generate:
+    post:
+      tags:
+      - onboarding
+      summary: Generate a personalised 30/60/90 onboarding plan + welcome email.
+      operationId: generate_onboarding_api_v1_onboarding_generate_post
+      parameters:
+      - name: X-Actor-Id
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Actor-Id
+      - name: X-Actor-Role
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Actor-Role
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OnboardingGenerateRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OnboardingGenerateResponse'
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '502':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Gateway
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/workflows/{workflow_id}/state:
+    get:
+      tags:
+      - workflows
+      summary: Read full workflow state (per-stage status + current outputs).
+      operationId: get_workflow_state_api_v1_workflows__workflow_id__state_get
+      parameters:
+      - name: workflow_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Workflow Id
+      - name: X-Actor-Id
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Actor-Id
+      - name: X-Actor-Role
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Actor-Role
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkflowState'
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/workflows/{workflow_id}/timeline:
+    get:
+      tags:
+      - workflows
+      summary: Read the full audit timeline (AI events + human actions) for a workflow.
+      operationId: get_workflow_timeline_api_v1_workflows__workflow_id__timeline_get
+      parameters:
+      - name: workflow_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Workflow Id
+      - name: X-Actor-Id
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Actor-Id
+      - name: X-Actor-Role
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Actor-Role
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkflowTimelineResponse'
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/workflows/{workflow_id}/actions:
+    post:
+      tags:
+      - workflows
+      summary: Apply a human action (approve/edit/reject/regenerate/override) to a stage output.
+      operationId: post_workflow_action_api_v1_workflows__workflow_id__actions_post
+      parameters:
+      - name: workflow_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Workflow Id
+      - name: X-Actor-Id
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Actor-Id
+      - name: X-Actor-Role
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Actor-Role
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WorkflowActionRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkflowActionResponse'
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '409':
+          description: Stage not in a state that accepts this action.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Required reason missing for reject/override.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/v1/workflows/{workflow_id}/copilot/messages:
+    post:
+      tags:
+      - copilot
+      summary: Send a natural-language instruction to the copilot for a stage.
+      operationId: post_copilot_message_api_v1_workflows__workflow_id__copilot_messages_post
+      parameters:
+      - name: workflow_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Workflow Id
+      - name: X-Actor-Id
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Actor-Id
+      - name: X-Actor-Role
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Actor-Role
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CopilotMessageRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CopilotMessageResponse'
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '502':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Gateway
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/workflows/{workflow_id}/exports/shortlist.csv:
+    get:
+      tags:
+      - exports
+      summary: Download the human-final shortlist as CSV.
+      operationId: export_shortlist_csv_api_v1_workflows__workflow_id__exports_shortlist_csv_get
+      parameters:
+      - name: workflow_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Workflow Id
+      - name: X-Actor-Id
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Actor-Id
+      - name: X-Actor-Role
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Actor-Role
+      responses:
+        '200':
+          description: Shortlist CSV.
+          content:
+            text/csv: {}
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '409':
+          description: Screening not yet completed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/workflows/{workflow_id}/exports/report.pdf:
+    get:
+      tags:
+      - exports
+      summary: Download a branded PDF report of the approved artifacts for this workflow.
+      operationId: export_report_pdf_api_v1_workflows__workflow_id__exports_report_pdf_get
+      parameters:
+      - name: workflow_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Workflow Id
+      - name: X-Actor-Id
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Actor-Id
+      - name: X-Actor-Role
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Actor-Role
+      responses:
+        '200':
+          description: Workflow report PDF.
+          content:
+            application/pdf: {}
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+components:
+  schemas:
+    ActionType:
+      type: string
+      enum:
+      - approve
+      - edit
+      - reject
+      - regenerate
+      - override
+      title: ActionType
+    ActorRef:
+      properties:
+        actor_id:
+          type: string
+          title: Actor Id
+        actor_role:
+          $ref: '#/components/schemas/ActorRole'
+      type: object
+      required:
+      - actor_id
+      - actor_role
+      title: ActorRef
+    ActorRole:
+      type: string
+      enum:
+      - recruiter
+      - hiring_manager
+      - admin
+      - auditor
+      title: ActorRole
+    BiasFlag:
+      properties:
+        severity:
+          type: string
+          enum:
+          - info
+          - warn
+          - block
+          title: Severity
+        message:
+          type: string
+          title: Message
+        excerpt:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Excerpt
+      type: object
+      required:
+      - severity
+      - message
+      title: BiasFlag
+    BuddyMatch:
+      properties:
+        name:
+          type: string
+          title: Name
+        role:
+          type: string
+          title: Role
+        rationale:
+          type: string
+          title: Rationale
+      type: object
+      required:
+      - name
+      - role
+      - rationale
+      title: BuddyMatch
+    CandidateAssessment:
+      properties:
+        candidate_id:
+          type: string
+          title: Candidate Id
+        candidate_name:
+          type: string
+          title: Candidate Name
+        overall_fit_score:
+          type: number
+          maximum: 1.0
+          minimum: 0.0
+          title: Overall Fit Score
+        recommendation:
+          type: string
+          enum:
+          - advance
+          - hold
+          - decline
+          title: Recommendation
+        one_line_summary:
+          type: string
+          title: One Line Summary
+        strengths:
+          items:
+            type: string
+          type: array
+          title: Strengths
+        gaps:
+          items:
+            type: string
+          type: array
+          title: Gaps
+        risks_or_context:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Risks Or Context
+        confidence:
+          $ref: '#/components/schemas/Confidence'
+        evidence:
+          items:
+            $ref: '#/components/schemas/EvidenceRef'
+          type: array
+          title: Evidence
+      type: object
+      required:
+      - candidate_id
+      - candidate_name
+      - overall_fit_score
+      - recommendation
+      - one_line_summary
+      - confidence
+      title: CandidateAssessment
+    CandidateError:
+      properties:
+        candidate_id:
+          type: string
+          title: Candidate Id
+        error_code:
+          type: string
+          title: Error Code
+        message:
+          type: string
+          title: Message
+      type: object
+      required:
+      - candidate_id
+      - error_code
+      - message
+      title: CandidateError
+    CandidateInput:
+      properties:
+        candidate_id:
+          type: string
+          title: Candidate Id
+          description: "Stable identifier \u2014 keep PII out of this field."
+        display_name:
+          type: string
+          title: Display Name
+        cv_text:
+          type: string
+          minLength: 20
+          title: Cv Text
+      type: object
+      required:
+      - candidate_id
+      - display_name
+      - cv_text
+      title: CandidateInput
+    Confidence:
+      properties:
+        score:
+          type: number
+          maximum: 1.0
+          minimum: 0.0
+          title: Score
+          description: Normalised 0..1 confidence score.
+        level:
+          $ref: '#/components/schemas/ConfidenceLevel'
+        rationale:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Rationale
+      type: object
+      required:
+      - score
+      - level
+      title: Confidence
+    ConfidenceLevel:
+      type: string
+      enum:
+      - low
+      - medium
+      - high
+      title: ConfidenceLevel
+    CopilotIntent:
+      type: string
+      enum:
+      - ask_why
+      - edit
+      - regenerate
+      - explain_rank
+      - unknown
+      title: CopilotIntent
+    CopilotMessageRequest:
+      properties:
+        stage:
+          $ref: '#/components/schemas/Stage'
+        instruction:
+          type: string
+          minLength: 1
+          title: Instruction
+        target_output_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Target Output Id
+        target_item_ref:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Target Item Ref
+          description: Optional pointer to a sub-item (e.g. question_id, candidate_id) the instruction concerns.
+      type: object
+      required:
+      - stage
+      - instruction
+      title: CopilotMessageRequest
+    CopilotMessageResponse:
+      properties:
+        message_id:
+          type: string
+          title: Message Id
+        stage:
+          $ref: '#/components/schemas/Stage'
+        intent:
+          $ref: '#/components/schemas/CopilotIntent'
+        explanation:
+          type: string
+          title: Explanation
+        proposed_patch:
+          anyOf:
+          - $ref: '#/components/schemas/ProposedPatch'
+          - type: 'null'
+        confidence:
+          $ref: '#/components/schemas/Confidence'
+        evidence:
+          items:
+            $ref: '#/components/schemas/EvidenceRef'
+          type: array
+          title: Evidence
+        requires_human_confirmation:
+          type: boolean
+          title: Requires Human Confirmation
+          description: "True when the proposed change would mutate approved/decision-grade state \u2014 frontend MUST surface\
+            \ a confirm action before applying."
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+      type: object
+      required:
+      - message_id
+      - stage
+      - intent
+      - explanation
+      - confidence
+      - requires_human_confirmation
+      - created_at
+      title: CopilotMessageResponse
+    CriterionAssessment:
+      properties:
+        criterion:
+          type: string
+          title: Criterion
+        rating:
+          type: string
+          enum:
+          - below_bar
+          - at_bar
+          - above_bar
+          title: Rating
+        reasoning:
+          type: string
+          title: Reasoning
+        evidence:
+          items:
+            $ref: '#/components/schemas/EvidenceRef'
+          type: array
+          title: Evidence
+      type: object
+      required:
+      - criterion
+      - rating
+      - reasoning
+      title: CriterionAssessment
+    DayOneItem:
+      properties:
+        time_block:
+          type: string
+          title: Time Block
+        activity:
+          type: string
+          title: Activity
+        owner:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Owner
+      type: object
+      required:
+      - time_block
+      - activity
+      title: DayOneItem
+    ErrorResponse:
+      properties:
+        code:
+          type: string
+          title: Code
+        message:
+          type: string
+          title: Message
+        details:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Details
+      type: object
+      required:
+      - code
+      - message
+      title: ErrorResponse
+    EvidenceRef:
+      properties:
+        source:
+          type: string
+          title: Source
+          description: Source artifact identifier, e.g. 'cv', 'jd', 'panel_notes'.
+        locator:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Locator
+          description: Optional locator (heading, line range, snippet id).
+        snippet:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Snippet
+          description: "Verbatim cited snippet \u2014 must not contain unredacted PII beyond name."
+      type: object
+      required:
+      - source
+      title: EvidenceRef
+      description: Pointer back to a source snippet that supports an AI claim.
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    HiringDecisionOutput:
+      properties:
+        recommendation:
+          type: string
+          enum:
+          - hire
+          - hire_with_conditions
+          - no_hire
+          title: Recommendation
+        rationale_summary:
+          type: string
+          title: Rationale Summary
+        criterion_assessments:
+          items:
+            $ref: '#/components/schemas/CriterionAssessment'
+          type: array
+          title: Criterion Assessments
+        panel_bias_flags:
+          items:
+            $ref: '#/components/schemas/PanelBiasFlag'
+          type: array
+          title: Panel Bias Flags
+        offer_email_draft:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Offer Email Draft
+        decline_email_draft:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Decline Email Draft
+        confidence:
+          $ref: '#/components/schemas/Confidence'
+      type: object
+      required:
+      - recommendation
+      - rationale_summary
+      - criterion_assessments
+      - confidence
+      title: HiringDecisionOutput
+    HiringDecisionSynthesizeRequest:
+      properties:
+        workflow_id:
+          type: string
+          title: Workflow Id
+        candidate_id:
+          type: string
+          title: Candidate Id
+        panel_notes:
+          type: string
+          minLength: 10
+          title: Panel Notes
+      type: object
+      required:
+      - workflow_id
+      - candidate_id
+      - panel_notes
+      title: HiringDecisionSynthesizeRequest
+    HiringDecisionSynthesizeResponse:
+      properties:
+        workflow_id:
+          type: string
+          title: Workflow Id
+        output_id:
+          type: string
+          title: Output Id
+        version:
+          type: integer
+          title: Version
+        output:
+          $ref: '#/components/schemas/HiringDecisionOutput'
+        prompt_version:
+          $ref: '#/components/schemas/PromptVersionRef'
+      type: object
+      required:
+      - workflow_id
+      - output_id
+      - version
+      - output
+      - prompt_version
+      title: HiringDecisionSynthesizeResponse
+    InterviewKit:
+      properties:
+        behavioural_questions:
+          items:
+            $ref: '#/components/schemas/InterviewQuestion'
+          type: array
+          title: Behavioural Questions
+        technical_questions:
+          items:
+            $ref: '#/components/schemas/InterviewQuestion'
+          type: array
+          title: Technical Questions
+        candidate_invite_email:
+          type: string
+          title: Candidate Invite Email
+        hiring_manager_brief:
+          type: string
+          title: Hiring Manager Brief
+        confidence:
+          $ref: '#/components/schemas/Confidence'
+        evidence:
+          items:
+            $ref: '#/components/schemas/EvidenceRef'
+          type: array
+          title: Evidence
+      type: object
+      required:
+      - behavioural_questions
+      - technical_questions
+      - candidate_invite_email
+      - hiring_manager_brief
+      - confidence
+      title: InterviewKit
+    InterviewKitGenerateRequest:
+      properties:
+        workflow_id:
+          type: string
+          title: Workflow Id
+        candidate_id:
+          type: string
+          title: Candidate Id
+        kit_focus:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Kit Focus
+          description: Optional emphasis tags, e.g. ['stakeholder-management', 'systems-design'].
+        regenerate_question_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Regenerate Question Id
+          description: If set, regenerate just this question while preserving the rest.
+        instruction:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Instruction
+          description: Free-text recruiter instruction.
+        mode:
+          type: string
+          enum:
+          - full
+          - regenerate_one
+          title: Mode
+          default: full
+      type: object
+      required:
+      - workflow_id
+      - candidate_id
+      title: InterviewKitGenerateRequest
+    InterviewKitGenerateResponse:
+      properties:
+        workflow_id:
+          type: string
+          title: Workflow Id
+        output_id:
+          type: string
+          title: Output Id
+        version:
+          type: integer
+          title: Version
+        output:
+          $ref: '#/components/schemas/InterviewKit'
+        prompt_version:
+          $ref: '#/components/schemas/PromptVersionRef'
+      type: object
+      required:
+      - workflow_id
+      - output_id
+      - version
+      - output
+      - prompt_version
+      title: InterviewKitGenerateResponse
+    InterviewQuestion:
+      properties:
+        question_id:
+          type: string
+          title: Question Id
+        competency:
+          type: string
+          title: Competency
+        question:
+          type: string
+          title: Question
+        follow_ups:
+          items:
+            type: string
+          type: array
+          title: Follow Ups
+        rubric_levels:
+          items:
+            type: string
+          type: array
+          title: Rubric Levels
+          description: Ordered descriptors (e.g. ['below_bar', 'at_bar', 'above_bar']).
+      type: object
+      required:
+      - question_id
+      - competency
+      - question
+      title: InterviewQuestion
+    JdOptimizeOutput:
+      properties:
+        polished_jd_markdown:
+          type: string
+          title: Polished Jd Markdown
+        summary_of_changes:
+          items:
+            type: string
+          type: array
+          title: Summary Of Changes
+        bias_flags:
+          items:
+            $ref: '#/components/schemas/BiasFlag'
+          type: array
+          title: Bias Flags
+        scorecard:
+          $ref: '#/components/schemas/Scorecard'
+        confidence:
+          $ref: '#/components/schemas/Confidence'
+        evidence:
+          items:
+            $ref: '#/components/schemas/EvidenceRef'
+          type: array
+          title: Evidence
+      type: object
+      required:
+      - polished_jd_markdown
+      - scorecard
+      - confidence
+      title: JdOptimizeOutput
+    JdOptimizeRequest:
+      properties:
+        workflow_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Workflow Id
+          description: If provided, attach output to this workflow. If omitted, a new workflow is created.
+        role_title:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Role Title
+        rough_jd:
+          type: string
+          minLength: 20
+          title: Rough Jd
+      type: object
+      required:
+      - rough_jd
+      title: JdOptimizeRequest
+    JdOptimizeResponse:
+      properties:
+        workflow_id:
+          type: string
+          title: Workflow Id
+        output_id:
+          type: string
+          title: Output Id
+        version:
+          type: integer
+          title: Version
+        output:
+          $ref: '#/components/schemas/JdOptimizeOutput'
+        prompt_version:
+          $ref: '#/components/schemas/PromptVersionRef'
+      type: object
+      required:
+      - workflow_id
+      - output_id
+      - version
+      - output
+      - prompt_version
+      title: JdOptimizeResponse
+    MilestoneBlock:
+      properties:
+        title:
+          type: string
+          title: Title
+        objectives:
+          items:
+            type: string
+          type: array
+          title: Objectives
+        activities:
+          items:
+            type: string
+          type: array
+          title: Activities
+        success_metrics:
+          items:
+            type: string
+          type: array
+          title: Success Metrics
+      type: object
+      required:
+      - title
+      title: MilestoneBlock
+    OnboardingGenerateRequest:
+      properties:
+        workflow_id:
+          type: string
+          title: Workflow Id
+        candidate_id:
+          type: string
+          title: Candidate Id
+        start_date:
+          type: string
+          format: date
+          title: Start Date
+        team_roster_markdown:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Team Roster Markdown
+          description: Optional override for the team roster context. Defaults to the bundled roster.
+      type: object
+      required:
+      - workflow_id
+      - candidate_id
+      - start_date
+      title: OnboardingGenerateRequest
+    OnboardingGenerateResponse:
+      properties:
+        workflow_id:
+          type: string
+          title: Workflow Id
+        output_id:
+          type: string
+          title: Output Id
+        version:
+          type: integer
+          title: Version
+        output:
+          $ref: '#/components/schemas/OnboardingPlan'
+        prompt_version:
+          $ref: '#/components/schemas/PromptVersionRef'
+      type: object
+      required:
+      - workflow_id
+      - output_id
+      - version
+      - output
+      - prompt_version
+      title: OnboardingGenerateResponse
+    OnboardingPlan:
+      properties:
+        welcome_email:
+          type: string
+          title: Welcome Email
+        buddy_match:
+          $ref: '#/components/schemas/BuddyMatch'
+        plan_30:
+          $ref: '#/components/schemas/MilestoneBlock'
+        plan_60:
+          $ref: '#/components/schemas/MilestoneBlock'
+        plan_90:
+          $ref: '#/components/schemas/MilestoneBlock'
+        day_one_schedule:
+          items:
+            $ref: '#/components/schemas/DayOneItem'
+          type: array
+          title: Day One Schedule
+        confidence:
+          $ref: '#/components/schemas/Confidence'
+      type: object
+      required:
+      - welcome_email
+      - buddy_match
+      - plan_30
+      - plan_60
+      - plan_90
+      - day_one_schedule
+      - confidence
+      title: OnboardingPlan
+    PanelBiasFlag:
+      properties:
+        severity:
+          type: string
+          enum:
+          - info
+          - warn
+          - block
+          title: Severity
+        message:
+          type: string
+          title: Message
+        excerpt:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Excerpt
+      type: object
+      required:
+      - severity
+      - message
+      title: PanelBiasFlag
+    PromptVersionRef:
+      properties:
+        name:
+          type: string
+          title: Name
+        version:
+          type: string
+          title: Version
+          description: Hash or semver-like identifier.
+        sha256:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Sha256
+      type: object
+      required:
+      - name
+      - version
+      title: PromptVersionRef
+    ProposedPatch:
+      properties:
+        target_output_id:
+          type: string
+          title: Target Output Id
+        patch_kind:
+          type: string
+          enum:
+          - replace_field
+          - regenerate_section
+          - regenerate_full
+          title: Patch Kind
+        field_path:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Field Path
+        proposed_value:
+          anyOf:
+          - {}
+          - type: 'null'
+          title: Proposed Value
+      type: object
+      required:
+      - target_output_id
+      - patch_kind
+      title: ProposedPatch
+    Scorecard:
+      properties:
+        must_have:
+          items:
+            $ref: '#/components/schemas/ScorecardItem'
+          type: array
+          title: Must Have
+        nice_to_have:
+          items:
+            $ref: '#/components/schemas/ScorecardItem'
+          type: array
+          title: Nice To Have
+      type: object
+      title: Scorecard
+    ScorecardItem:
+      properties:
+        label:
+          type: string
+          title: Label
+        weight:
+          type: number
+          maximum: 1.0
+          minimum: 0.0
+          title: Weight
+        rationale:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Rationale
+      type: object
+      required:
+      - label
+      - weight
+      title: ScorecardItem
+    ScreeningJobAcceptedResponse:
+      properties:
+        job_id:
+          type: string
+          title: Job Id
+        workflow_id:
+          type: string
+          title: Workflow Id
+        status:
+          $ref: '#/components/schemas/ScreeningJobStatus'
+        accepted_at:
+          type: string
+          format: date-time
+          title: Accepted At
+        candidates_total:
+          type: integer
+          title: Candidates Total
+      type: object
+      required:
+      - job_id
+      - workflow_id
+      - status
+      - accepted_at
+      - candidates_total
+      title: ScreeningJobAcceptedResponse
+    ScreeningJobResult:
+      properties:
+        assessments:
+          items:
+            $ref: '#/components/schemas/CandidateAssessment'
+          type: array
+          title: Assessments
+        bias_review:
+          anyOf:
+          - $ref: '#/components/schemas/ShortlistBiasReview'
+          - type: 'null'
+        errors:
+          items:
+            $ref: '#/components/schemas/CandidateError'
+          type: array
+          title: Errors
+      type: object
+      title: ScreeningJobResult
+    ScreeningJobStatus:
+      type: string
+      enum:
+      - queued
+      - running
+      - completed
+      - failed
+      - partial
+      title: ScreeningJobStatus
+    ScreeningJobStatusResponse:
+      properties:
+        job_id:
+          type: string
+          title: Job Id
+        workflow_id:
+          type: string
+          title: Workflow Id
+        status:
+          $ref: '#/components/schemas/ScreeningJobStatus'
+        candidates_total:
+          type: integer
+          title: Candidates Total
+        candidates_completed:
+          type: integer
+          title: Candidates Completed
+        started_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Started At
+        finished_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Finished At
+        result:
+          anyOf:
+          - $ref: '#/components/schemas/ScreeningJobResult'
+          - type: 'null'
+        prompt_version:
+          anyOf:
+          - $ref: '#/components/schemas/PromptVersionRef'
+          - type: 'null'
+      type: object
+      required:
+      - job_id
+      - workflow_id
+      - status
+      - candidates_total
+      - candidates_completed
+      title: ScreeningJobStatusResponse
+    ScreeningRunRequest:
+      properties:
+        workflow_id:
+          type: string
+          title: Workflow Id
+        jd_markdown:
+          type: string
+          minLength: 20
+          title: Jd Markdown
+        scorecard:
+          anyOf:
+          - $ref: '#/components/schemas/Scorecard'
+          - type: 'null'
+        candidates:
+          items:
+            $ref: '#/components/schemas/CandidateInput'
+          type: array
+          minItems: 1
+          title: Candidates
+      type: object
+      required:
+      - workflow_id
+      - jd_markdown
+      - candidates
+      title: ScreeningRunRequest
+    ShortlistBiasReview:
+      properties:
+        summary:
+          type: string
+          title: Summary
+        fairness_flags:
+          items:
+            type: string
+          type: array
+          title: Fairness Flags
+        recommendations:
+          items:
+            type: string
+          type: array
+          title: Recommendations
+      type: object
+      required:
+      - summary
+      title: ShortlistBiasReview
+    Stage:
+      type: string
+      enum:
+      - jd_optimize
+      - screening
+      - interview_kit
+      - hiring_decision
+      - onboarding
+      title: Stage
+    StageOutputRef:
+      properties:
+        stage:
+          $ref: '#/components/schemas/Stage'
+        version:
+          type: integer
+          minimum: 1.0
+          title: Version
+        output_id:
+          type: string
+          title: Output Id
+      type: object
+      required:
+      - stage
+      - version
+      - output_id
+      title: StageOutputRef
+    StageState:
+      properties:
+        stage:
+          $ref: '#/components/schemas/Stage'
+        status:
+          $ref: '#/components/schemas/StageStatus'
+        current_output:
+          anyOf:
+          - $ref: '#/components/schemas/StageOutputRef'
+          - type: 'null'
+        last_action_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Last Action At
+        pending_required_actions:
+          items:
+            type: string
+          type: array
+          title: Pending Required Actions
+      type: object
+      required:
+      - stage
+      - status
+      title: StageState
+    StageStatus:
+      type: string
+      enum:
+      - pending
+      - running
+      - awaiting_decision
+      - approved
+      - rejected
+      - regenerating
+      - done
+      title: StageStatus
+    TimelineEntry:
+      properties:
+        event_id:
+          type: string
+          title: Event Id
+        workflow_id:
+          type: string
+          title: Workflow Id
+        stage:
+          $ref: '#/components/schemas/Stage'
+        action_type:
+          anyOf:
+          - $ref: '#/components/schemas/ActionType'
+          - type: 'null'
+        actor:
+          anyOf:
+          - $ref: '#/components/schemas/ActorRef'
+          - type: 'null'
+          description: Null for AI-originated events (e.g. stage output produced).
+        summary:
+          type: string
+          title: Summary
+        reason:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Reason
+        before_snapshot:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Before Snapshot
+        after_snapshot:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: After Snapshot
+        prompt_version:
+          anyOf:
+          - $ref: '#/components/schemas/PromptVersionRef'
+          - type: 'null'
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+      type: object
+      required:
+      - event_id
+      - workflow_id
+      - stage
+      - summary
+      - created_at
+      title: TimelineEntry
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+        input:
+          title: Input
+        ctx:
+          type: object
+          title: Context
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+    WorkflowActionRequest:
+      properties:
+        stage:
+          $ref: '#/components/schemas/Stage'
+        action:
+          $ref: '#/components/schemas/ActionType'
+        target_output_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Target Output Id
+          description: Specific stage output the action targets. Defaults to current output.
+        reason:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Reason
+          description: Required for `reject` and `override`. Strongly recommended for `edit` of high-impact items.
+        edited_payload:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Edited Payload
+          description: For action=edit, the new artifact payload (validated against stage schema by the server).
+        instruction:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Instruction
+          description: For action=regenerate, optional natural-language instruction.
+        idempotency_key:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Idempotency Key
+          description: Client-supplied key. Replaying the same key returns the original event without mutating state.
+      type: object
+      required:
+      - stage
+      - action
+      title: WorkflowActionRequest
+    WorkflowActionResponse:
+      properties:
+        workflow_id:
+          type: string
+          title: Workflow Id
+        event:
+          $ref: '#/components/schemas/TimelineEntry'
+        new_state:
+          $ref: '#/components/schemas/StageState'
+      type: object
+      required:
+      - workflow_id
+      - event
+      - new_state
+      title: WorkflowActionResponse
+    WorkflowState:
+      properties:
+        workflow:
+          $ref: '#/components/schemas/WorkflowSummary'
+        stages:
+          items:
+            $ref: '#/components/schemas/StageState'
+          type: array
+          title: Stages
+        open_screening_job_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Open Screening Job Id
+      type: object
+      required:
+      - workflow
+      - stages
+      title: WorkflowState
+    WorkflowSummary:
+      properties:
+        workflow_id:
+          type: string
+          title: Workflow Id
+        role_title:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Role Title
+        requisition_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Requisition Id
+        candidate_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Candidate Id
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        updated_at:
+          type: string
+          format: date-time
+          title: Updated At
+      type: object
+      required:
+      - workflow_id
+      - created_at
+      - updated_at
+      title: WorkflowSummary
+    WorkflowTimelineResponse:
+      properties:
+        workflow_id:
+          type: string
+          title: Workflow Id
+        events:
+          items:
+            $ref: '#/components/schemas/TimelineEntry'
+          type: array
+          title: Events
+      type: object
+      required:
+      - workflow_id
+      - events
+      title: WorkflowTimelineResponse
