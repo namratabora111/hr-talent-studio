@@ -3,7 +3,7 @@ import { JdApiService } from '../../core/services/jd-api.service';
 import { WorkflowApiService } from '../../core/services/workflow-api.service';
 import { JdOptimizeOutput, JdOptimizeResponse } from '../../core/models/jd.models';
 import { ActionType, EvidenceRef, Stage } from '../../core/models/common.models';
-import { WorkflowTimelineEvent } from '../../core/models/workflow.models';
+import { TimelineEntry } from '../../core/models/workflow.models';
 
 export type JdStorePhase = 'idle' | 'running' | 'awaiting_decision' | 'approved' | 'error';
 
@@ -16,7 +16,7 @@ export class JdOptimizerStore {
   private readonly _roughJd = signal('');
   private readonly _response = signal<JdOptimizeResponse | null>(null);
   private readonly _errorMessage = signal('');
-  private readonly _timeline = signal<WorkflowTimelineEvent[]>([]);
+  private readonly _timeline = signal<TimelineEntry[]>([]);
   private readonly _workflowId = signal('');
 
   readonly phase = this._phase.asReadonly();
@@ -49,12 +49,12 @@ export class JdOptimizerStore {
       workflow_id: this._workflowId() || undefined,
       rough_jd: instruction ? `${instruction}\n\n${jd}` : jd,
     }).subscribe({
-      next: resp => {
+      next: (resp: JdOptimizeResponse) => {
         this._response.set(resp);
         if (!this._workflowId()) this._workflowId.set(resp.workflow_id);
         this._phase.set('awaiting_decision');
       },
-      error: err => {
+      error: (err: { error?: { message?: string } }) => {
         this._errorMessage.set(err?.error?.message ?? 'Failed to optimize JD. Please try again.');
         this._phase.set('error');
       },
@@ -66,17 +66,11 @@ export class JdOptimizerStore {
     if (!wfId) return;
 
     const stage: Stage = 'jd_optimize';
-    this.workflowApi.postAction(wfId, { action, stage, reason }).subscribe({
-      next: event => {
-        const te: WorkflowTimelineEvent = {
-          event_id: event.event_id,
-          stage: event.stage,
-          action: event.action,
-          actor: event.actor,
-          reason: event.reason,
-          created_at: event.created_at,
-        };
-        this._timeline.update(t => [te, ...t]);
+    this.workflowApi.postAction(wfId, {
+      action, stage, reason, target_output_id: this._response()?.output_id,
+    }).subscribe({
+      next: resp => {
+        this._timeline.update(t => [resp.event, ...t]);
         if (action === 'approve') this._phase.set('approved');
         else if (action === 'reject') this._phase.set('idle');
         else if (action === 'regenerate') this.optimize();
@@ -89,7 +83,7 @@ export class JdOptimizerStore {
 
   private loadTimeline(workflowId: string): void {
     this.workflowApi.getTimeline(workflowId).subscribe({
-      next: events => this._timeline.set(events),
+      next: (events: TimelineEntry[]) => this._timeline.set(events),
       error: () => {},
     });
   }

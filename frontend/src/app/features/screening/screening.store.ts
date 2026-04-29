@@ -6,11 +6,10 @@ import { WorkflowApiService } from '../../core/services/workflow-api.service';
 import {
   CandidateAssessment,
   CandidateInput,
-  ScreeningJobStatus,
   ScreeningJobStatusResponse,
 } from '../../core/models/screening.models';
 import { ActionType, EvidenceRef, Stage } from '../../core/models/common.models';
-import { WorkflowTimelineEvent } from '../../core/models/workflow.models';
+import { TimelineEntry } from '../../core/models/workflow.models';
 
 export type ScreeningPhase = 'idle' | 'submitting' | 'polling' | 'completed' | 'failed';
 
@@ -25,7 +24,7 @@ export class ScreeningStore {
   private readonly _jobId = signal('');
   private readonly _jobStatus = signal<ScreeningJobStatusResponse | null>(null);
   private readonly _errorMessage = signal('');
-  private readonly _timeline = signal<WorkflowTimelineEvent[]>([]);
+  private readonly _timeline = signal<TimelineEntry[]>([]);
   private readonly _jdMarkdown = signal('');
   private readonly _candidates = signal<CandidateInput[]>([]);
   private readonly _decisionMap = signal<Record<string, ActionType>>({});
@@ -39,7 +38,7 @@ export class ScreeningStore {
   readonly decisionMap = this._decisionMap.asReadonly();
 
   readonly assessments = computed(
-    () => this._jobStatus()?.result?.assessments ?? [],
+    (): CandidateAssessment[] => this._jobStatus()?.result?.assessments ?? [],
   );
   readonly biasReview = computed(() => this._jobStatus()?.result?.bias_review ?? null);
   readonly progress = computed(() => {
@@ -80,7 +79,7 @@ export class ScreeningStore {
         this._phase.set('polling');
         this.startPolling(accepted.job_id);
       },
-      error: err => {
+      error: (err: { error?: { message?: string } }) => {
         this._errorMessage.set(err?.error?.message ?? 'Failed to start screening job.');
         this._phase.set('failed');
       },
@@ -96,12 +95,8 @@ export class ScreeningStore {
     if (!wfId) return;
     const stage: Stage = 'screening';
     this.workflowApi.postAction(wfId, { action, stage, reason }).subscribe({
-      next: event => {
-        const te: WorkflowTimelineEvent = {
-          event_id: event.event_id, stage: event.stage, action: event.action,
-          actor: event.actor, reason: event.reason, created_at: event.created_at,
-        };
-        this._timeline.update(t => [te, ...t]);
+      next: resp => {
+        this._timeline.update(t => [resp.event, ...t]);
       },
       error: () => {},
     });
@@ -122,7 +117,7 @@ export class ScreeningStore {
           this._phase.set(resp.status === 'failed' ? 'failed' : 'completed');
         }
       },
-      error: err => {
+      error: (err: { error?: { message?: string } }) => {
         this._errorMessage.set(err?.error?.message ?? 'Polling failed.');
         this._phase.set('failed');
       },
@@ -131,7 +126,7 @@ export class ScreeningStore {
 
   private loadTimeline(workflowId: string): void {
     this.workflowApi.getTimeline(workflowId).subscribe({
-      next: events => this._timeline.set(events),
+      next: (events: TimelineEntry[]) => this._timeline.set(events),
       error: () => {},
     });
   }

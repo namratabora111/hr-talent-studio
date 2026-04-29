@@ -1,6 +1,6 @@
 import { Component, input, output, signal } from '@angular/core';
 import { EvidenceRef } from '../../../core/models/common.models';
-import { WorkflowTimelineEvent } from '../../../core/models/workflow.models';
+import { TimelineEntry } from '../../../core/models/workflow.models';
 import { AuditTimeline } from '../audit-timeline/audit-timeline';
 
 type DrawerTab = 'evidence' | 'timeline';
@@ -100,7 +100,7 @@ type DrawerTab = 'evidence' | 'timeline';
 export class EvidenceDrawer {
   readonly open = input(true);
   readonly evidence = input<EvidenceRef[]>([]);
-  readonly timeline = input<WorkflowTimelineEvent[]>([]);
+  readonly timeline = input<TimelineEntry[]>([]);
   readonly closed = output<void>();
 
   protected activeTab = signal<DrawerTab>('evidence');

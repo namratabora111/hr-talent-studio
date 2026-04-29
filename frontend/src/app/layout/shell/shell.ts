@@ -3,7 +3,7 @@ import { ActivatedRoute, RouterOutlet } from '@angular/router';
 import { ContextHeader } from '../context-header/context-header';
 import { StageNav } from '../stage-nav/stage-nav';
 import { WorkflowApiService } from '../../core/services/workflow-api.service';
-import { WorkflowState, WorkflowStageState } from '../../core/models/workflow.models';
+import { StageState, WorkflowState } from '../../core/models/workflow.models';
 import { Stage, StageStatus } from '../../core/models/common.models';
 
 const STAGE_ORDER: Stage[] = [
@@ -32,8 +32,8 @@ const STAGE_ROUTES: Record<Stage, string> = {
   template: `
     <div class="shell">
       <app-context-header
-        [roleTitle]="workflowState()?.role_title ?? ''"
-        [requisitionId]="workflowState()?.requisition_id ?? ''"
+        [roleTitle]="workflowState()?.workflow?.role_title ?? ''"
+        [requisitionId]="workflowState()?.workflow?.requisition_id ?? ''"
         [currentStage]="currentStageLabel()"
         [stageStatus]="currentStageStatus()"
         [lastUpdated]="lastUpdated()"
@@ -109,17 +109,20 @@ export class Shell implements OnInit {
     this.workflowApi.getState(id).subscribe({
       next: state => {
         this.workflowState.set(state);
-        const ts = state.stages.reduce((latest: string, s: WorkflowStageState) => {
-          return s.updated_at && s.updated_at > latest ? s.updated_at : latest;
+        const ts = state.stages.reduce((latest: string, s: StageState) => {
+          return s.last_action_at && s.last_action_at > latest ? s.last_action_at : latest;
         }, '');
         if (ts) this.lastUpdated.set(new Date(ts).toLocaleTimeString());
       },
       error: () => {
         // Backend not yet available — stub state so nav is still useful
         this.workflowState.set({
-          workflow_id: id,
-          role_title: 'Demo Role',
-          created_at: new Date().toISOString(),
+          workflow: {
+            workflow_id: id,
+            role_title: 'Demo Role',
+            created_at: new Date().toISOString(),
+            updated_at: new Date().toISOString(),
+          },
           stages: [],
         });
       },

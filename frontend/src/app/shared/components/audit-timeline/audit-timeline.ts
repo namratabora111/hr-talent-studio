@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { WorkflowTimelineEvent } from '../../../core/models/workflow.models';
+import { TimelineEntry } from '../../../core/models/workflow.models';
 import { ActionType, Stage } from '../../../core/models/common.models';
 
 @Component({
@@ -14,14 +14,16 @@ import { ActionType, Stage } from '../../../core/models/common.models';
       }
       @for (event of events(); track event.event_id) {
         <div class="timeline__item">
-          <span class="timeline__badge badge--{{ event.action }}">{{ actionLabel(event.action) }}</span>
+          @if (event.action_type) {
+            <span class="timeline__badge badge--{{ event.action_type }}">{{ actionLabel(event.action_type) }}</span>
+          } @else {
+            <span class="timeline__badge badge--ai">AI</span>
+          }
           <div class="timeline__body">
             <span class="timeline__stage">{{ stageLabel(event.stage) }}</span>
+            <span class="timeline__summary">{{ event.summary }}</span>
             @if (event.reason) {
               <span class="timeline__reason">"{{ event.reason }}"</span>
-            }
-            @if (event.instruction) {
-              <span class="timeline__instruction">Instruction: {{ event.instruction }}</span>
             }
             <time class="timeline__time" [dateTime]="event.created_at">
               {{ event.created_at | date:'MMM d, HH:mm' }}
@@ -49,15 +51,16 @@ import { ActionType, Stage } from '../../../core/models/common.models';
     .badge--reject     { background: #fee2e2; color: #991b1b; }
     .badge--regenerate { background: #f3f4f6; color: #374151; }
     .badge--override   { background: #fff7ed; color: #9a3412; }
+    .badge--ai         { background: #ede9fe; color: #4c1d95; }
     .timeline__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     .timeline__stage { font-size: 13px; font-weight: 600; color: #111; }
+    .timeline__summary { font-size: 12px; color: #374151; }
     .timeline__reason { font-size: 12px; color: #6b7280; font-style: italic; }
-    .timeline__instruction { font-size: 12px; color: #6b7280; }
     .timeline__time { font-size: 11px; color: #9ca3af; }
   `],
 })
 export class AuditTimeline {
-  readonly events = input<WorkflowTimelineEvent[]>([]);
+  readonly events = input<TimelineEntry[]>([]);
 
   protected actionLabel(action: ActionType): string {
     const map: Record<ActionType, string> = {

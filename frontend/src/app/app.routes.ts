@@ -24,20 +24,17 @@ export const routes: Routes = [
       {
         path: 'interview-kit',
         loadComponent: () =>
-          import('./features/stage-stub/stage-stub').then(m => m.StageStub),
-        data: { stageName: 'Interview Kit' },
+          import('./features/interview-kit/interview-kit').then(m => m.InterviewKit),
       },
       {
         path: 'hiring-decision',
         loadComponent: () =>
-          import('./features/stage-stub/stage-stub').then(m => m.StageStub),
-        data: { stageName: 'Hiring Decision' },
+          import('./features/hiring-decision/hiring-decision').then(m => m.HiringDecision),
       },
       {
         path: 'onboarding',
         loadComponent: () =>
-          import('./features/stage-stub/stage-stub').then(m => m.StageStub),
-        data: { stageName: 'Onboarding' },
+          import('./features/onboarding/onboarding').then(m => m.Onboarding),
       },
     ],
   },
