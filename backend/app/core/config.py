@@ -36,10 +36,16 @@ class Settings:
     cors_allow_origins: tuple[str, ...] = field(
         default_factory=lambda: tuple(
             o.strip()
-            for o in os.environ.get(
-                "CORS_ALLOW_ORIGINS", "http://localhost:4200,http://localhost:3000"
-            ).split(",")
+            for o in os.environ.get("CORS_ALLOW_ORIGINS", "").split(",")
             if o.strip()
+        )
+    )
+    # Default regex matches any http(s)://localhost(:port)? and 127.0.0.1(:port)?
+    # so dev servers on arbitrary ports just work. Production overrides via env.
+    cors_allow_origin_regex: str = field(
+        default_factory=lambda: os.environ.get(
+            "CORS_ALLOW_ORIGIN_REGEX",
+            r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
         )
     )
 
