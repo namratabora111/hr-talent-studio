@@ -1,15 +1,13 @@
-"""Export router (CSV + PDF artifacts).
-
-Responses are streamed file bytes; OpenAPI documents the binary content type only.
-"""
+"""Export router (CSV + PDF artifacts)."""
 
 from __future__ import annotations
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter
 from fastapi.responses import Response
 
 from ...schemas.common import ErrorResponse
-from ..deps import ActorDep
+from ...services import exports as exports_service
+from ..deps import ActorDep, SessionDep
 
 router = APIRouter(prefix="/workflows", tags=["exports"])
 
@@ -24,10 +22,16 @@ router = APIRouter(prefix="/workflows", tags=["exports"])
     summary="Download the human-final shortlist as CSV.",
     response_class=Response,
 )
-def export_shortlist_csv(workflow_id: str, actor: ActorDep) -> Response:
-    raise HTTPException(
-        status_code=status.HTTP_501_NOT_IMPLEMENTED,
-        detail="Shortlist export not yet wired — contract is stable.",
+def export_shortlist_csv(
+    workflow_id: str, session: SessionDep, actor: ActorDep
+) -> Response:
+    body = exports_service.shortlist_csv(session, workflow_id)
+    return Response(
+        content=body,
+        media_type="text/csv",
+        headers={
+            "Content-Disposition": f'attachment; filename="shortlist-{workflow_id}.csv"',
+        },
     )
 
 
@@ -40,8 +44,14 @@ def export_shortlist_csv(workflow_id: str, actor: ActorDep) -> Response:
     summary="Download a branded PDF report of the approved artifacts for this workflow.",
     response_class=Response,
 )
-def export_report_pdf(workflow_id: str, actor: ActorDep) -> Response:
-    raise HTTPException(
-        status_code=status.HTTP_501_NOT_IMPLEMENTED,
-        detail="Report export not yet wired — contract is stable.",
+def export_report_pdf(
+    workflow_id: str, session: SessionDep, actor: ActorDep
+) -> Response:
+    body = exports_service.report_pdf(session, workflow_id)
+    return Response(
+        content=body,
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": f'attachment; filename="report-{workflow_id}.pdf"',
+        },
     )

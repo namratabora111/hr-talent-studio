@@ -2,14 +2,18 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, HTTPException, status
+from typing import Annotated
 
+from fastapi import APIRouter, Depends
+
+from ...core.auth import Actor, require_writer
 from ...schemas.common import ErrorResponse
 from ...schemas.onboarding import (
     OnboardingGenerateRequest,
     OnboardingGenerateResponse,
 )
-from ..deps import ActorDep
+from ...services.orchestrators import onboarding as orchestrator
+from ..deps import SessionDep
 
 router = APIRouter(prefix="/onboarding", tags=["onboarding"])
 
@@ -21,9 +25,10 @@ router = APIRouter(prefix="/onboarding", tags=["onboarding"])
     summary="Generate a personalised 30/60/90 onboarding plan + welcome email.",
 )
 def generate_onboarding(
-    payload: OnboardingGenerateRequest, actor: ActorDep
+    payload: OnboardingGenerateRequest,
+    session: SessionDep,
+    actor: Annotated[Actor, Depends(require_writer)],
 ) -> OnboardingGenerateResponse:
-    raise HTTPException(
-        status_code=status.HTTP_501_NOT_IMPLEMENTED,
-        detail="Onboarding orchestrator not yet wired — contract is stable.",
+    return orchestrator.run(
+        session, request=payload, actor_id=actor.actor_id, actor_role=actor.actor_role
     )

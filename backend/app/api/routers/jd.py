@@ -1,12 +1,16 @@
-"""JD optimizer router. Bodies are stubbed pending orchestrator wiring."""
+"""JD optimizer router."""
 
 from __future__ import annotations
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter
 
+from ...core.auth import Actor, require_writer
 from ...schemas.common import ErrorResponse
 from ...schemas.jd import JdOptimizeRequest, JdOptimizeResponse
-from ..deps import ActorDep
+from ...services.orchestrators import jd as jd_orchestrator
+from ..deps import SessionDep
+from typing import Annotated
+from fastapi import Depends
 
 router = APIRouter(prefix="/jd", tags=["jd"])
 
@@ -15,12 +19,16 @@ router = APIRouter(prefix="/jd", tags=["jd"])
     "/optimize",
     response_model=JdOptimizeResponse,
     responses={
+        404: {"model": ErrorResponse},
         502: {"model": ErrorResponse, "description": "Model produced invalid output."},
     },
     summary="Optimize a rough JD draft and surface bias flags + scorecard.",
 )
-def optimize_jd(payload: JdOptimizeRequest, actor: ActorDep) -> JdOptimizeResponse:
-    raise HTTPException(
-        status_code=status.HTTP_501_NOT_IMPLEMENTED,
-        detail="JD optimize orchestrator not yet wired — contract is stable.",
+def optimize_jd(
+    payload: JdOptimizeRequest,
+    session: SessionDep,
+    actor: Annotated[Actor, Depends(require_writer)],
+) -> JdOptimizeResponse:
+    return jd_orchestrator.run(
+        session, request=payload, actor_id=actor.actor_id, actor_role=actor.actor_role
     )

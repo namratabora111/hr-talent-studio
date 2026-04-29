@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, HTTPException, status
+from typing import Annotated
 
+from fastapi import APIRouter, Depends
+
+from ...core.auth import Actor, require_writer
 from ...schemas.common import ErrorResponse
 from ...schemas.workflow import (
     WorkflowActionRequest,
@@ -11,7 +14,9 @@ from ...schemas.workflow import (
     WorkflowState,
     WorkflowTimelineResponse,
 )
-from ..deps import ActorDep
+from ...services import timeline as timeline_service
+from ...services import workflow_actions, workflow_state
+from ..deps import ActorDep, SessionDep
 
 router = APIRouter(prefix="/workflows", tags=["workflows"])
 
@@ -22,11 +27,10 @@ router = APIRouter(prefix="/workflows", tags=["workflows"])
     responses={404: {"model": ErrorResponse}},
     summary="Read full workflow state (per-stage status + current outputs).",
 )
-def get_workflow_state(workflow_id: str, actor: ActorDep) -> WorkflowState:
-    raise HTTPException(
-        status_code=status.HTTP_501_NOT_IMPLEMENTED,
-        detail="Workflow state read not yet wired — contract is stable.",
-    )
+def get_workflow_state(
+    workflow_id: str, session: SessionDep, actor: ActorDep
+) -> WorkflowState:
+    return workflow_state.build_workflow_state(session, workflow_id)
 
 
 @router.get(
@@ -35,11 +39,10 @@ def get_workflow_state(workflow_id: str, actor: ActorDep) -> WorkflowState:
     responses={404: {"model": ErrorResponse}},
     summary="Read the full audit timeline (AI events + human actions) for a workflow.",
 )
-def get_workflow_timeline(workflow_id: str, actor: ActorDep) -> WorkflowTimelineResponse:
-    raise HTTPException(
-        status_code=status.HTTP_501_NOT_IMPLEMENTED,
-        detail="Workflow timeline read not yet wired — contract is stable.",
-    )
+def get_workflow_timeline(
+    workflow_id: str, session: SessionDep, actor: ActorDep
+) -> WorkflowTimelineResponse:
+    return timeline_service.get_timeline(session, workflow_id)
 
 
 @router.post(
@@ -53,9 +56,15 @@ def get_workflow_timeline(workflow_id: str, actor: ActorDep) -> WorkflowTimeline
     summary="Apply a human action (approve/edit/reject/regenerate/override) to a stage output.",
 )
 def post_workflow_action(
-    workflow_id: str, payload: WorkflowActionRequest, actor: ActorDep
+    workflow_id: str,
+    payload: WorkflowActionRequest,
+    session: SessionDep,
+    actor: Annotated[Actor, Depends(require_writer)],
 ) -> WorkflowActionResponse:
-    raise HTTPException(
-        status_code=status.HTTP_501_NOT_IMPLEMENTED,
-        detail="Workflow action handler not yet wired — contract is stable.",
+    return workflow_actions.apply_action(
+        session,
+        workflow_id=workflow_id,
+        request=payload,
+        actor_id=actor.actor_id,
+        actor_role=actor.actor_role,
     )

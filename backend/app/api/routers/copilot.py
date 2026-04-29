@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, HTTPException, status
+from typing import Annotated
 
+from fastapi import APIRouter, Depends
+
+from ...core.auth import Actor, require_writer
 from ...schemas.common import ErrorResponse
 from ...schemas.copilot import CopilotMessageRequest, CopilotMessageResponse
-from ..deps import ActorDep
+from ...services import copilot as copilot_service
+from ..deps import SessionDep
 
 router = APIRouter(prefix="/workflows", tags=["copilot"])
 
@@ -18,9 +22,15 @@ router = APIRouter(prefix="/workflows", tags=["copilot"])
     summary="Send a natural-language instruction to the copilot for a stage.",
 )
 def post_copilot_message(
-    workflow_id: str, payload: CopilotMessageRequest, actor: ActorDep
+    workflow_id: str,
+    payload: CopilotMessageRequest,
+    session: SessionDep,
+    actor: Annotated[Actor, Depends(require_writer)],
 ) -> CopilotMessageResponse:
-    raise HTTPException(
-        status_code=status.HTTP_501_NOT_IMPLEMENTED,
-        detail="Copilot handler not yet wired — contract is stable.",
+    return copilot_service.handle_message(
+        session,
+        workflow_id=workflow_id,
+        request=payload,
+        actor_id=actor.actor_id,
+        actor_role=actor.actor_role,
     )
