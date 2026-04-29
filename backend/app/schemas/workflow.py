@@ -34,6 +34,19 @@ class WorkflowSummary(BaseModel):
     updated_at: datetime
 
 
+class WorkflowCreateRequest(BaseModel):
+    role_title: str | None = None
+    requisition_id: str | None = None
+    candidate_id: str | None = None
+
+
+class WorkflowListResponse(BaseModel):
+    items: list[WorkflowSummary]
+    total: int
+    page: int = Field(..., ge=1)
+    page_size: int = Field(..., ge=1, le=100)
+
+
 class WorkflowState(BaseModel):
     workflow: WorkflowSummary
     stages: list[StageState]

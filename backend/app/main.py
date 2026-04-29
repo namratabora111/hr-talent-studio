@@ -12,6 +12,7 @@ from .api.routers import (
     hiring_decision,
     interview_kit,
     jd,
+    me,
     onboarding,
     screening,
     workflows,
@@ -61,6 +62,7 @@ def create_app() -> FastAPI:
         return {"status": "ok"}
 
     api_prefix = settings.api_prefix
+    app.include_router(me.router, prefix=api_prefix)
     app.include_router(jd.router, prefix=api_prefix)
     app.include_router(screening.router, prefix=api_prefix)
     app.include_router(interview_kit.router, prefix=api_prefix)

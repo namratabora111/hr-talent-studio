@@ -6,7 +6,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from ..models.db import (
@@ -60,6 +60,21 @@ def create_workflow(
 
 def get_workflow(session: Session, workflow_id: str) -> WorkflowRun | None:
     return session.get(WorkflowRun, workflow_id)
+
+
+def list_workflows(
+    session: Session, *, page: int, page_size: int
+) -> tuple[list[WorkflowRun], int]:
+    total = session.execute(select(func.count(WorkflowRun.id))).scalar_one()
+    rows = list(
+        session.execute(
+            select(WorkflowRun)
+            .order_by(WorkflowRun.created_at.desc(), WorkflowRun.id.desc())
+            .offset((page - 1) * page_size)
+            .limit(page_size)
+        ).scalars()
+    )
+    return rows, int(total)
 
 
 def list_stage_states(session: Session, workflow_id: str) -> list[StageStateRow]:

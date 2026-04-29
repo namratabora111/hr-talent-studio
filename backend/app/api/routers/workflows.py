@@ -1,17 +1,21 @@
-"""Workflow state, action, and timeline router."""
+"""Workflow create/list/state/action/timeline router."""
 
 from __future__ import annotations
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query, status
 
 from ...core.auth import Actor, require_writer
+from ...repositories import workflow_repo
 from ...schemas.common import ErrorResponse
 from ...schemas.workflow import (
     WorkflowActionRequest,
     WorkflowActionResponse,
+    WorkflowCreateRequest,
+    WorkflowListResponse,
     WorkflowState,
+    WorkflowSummary,
     WorkflowTimelineResponse,
 )
 from ...services import timeline as timeline_service
@@ -19,6 +23,69 @@ from ...services import workflow_actions, workflow_state
 from ..deps import ActorDep, SessionDep
 
 router = APIRouter(prefix="/workflows", tags=["workflows"])
+
+
+def _to_summary(wf) -> WorkflowSummary:
+    return WorkflowSummary(
+        workflow_id=wf.id,
+        role_title=wf.role_title,
+        requisition_id=wf.requisition_id,
+        candidate_id=wf.candidate_id,
+        created_at=wf.created_at,
+        updated_at=wf.updated_at,
+    )
+
+
+@router.post(
+    "",
+    response_model=WorkflowSummary,
+    status_code=status.HTTP_201_CREATED,
+    summary="Create a new workflow explicitly (decoupled from JD optimize).",
+)
+def create_workflow(
+    payload: WorkflowCreateRequest,
+    session: SessionDep,
+    actor: Annotated[Actor, Depends(require_writer)],
+) -> WorkflowSummary:
+    wf = workflow_repo.create_workflow(
+        session,
+        role_title=payload.role_title,
+        requisition_id=payload.requisition_id,
+        candidate_id=payload.candidate_id,
+    )
+    workflow_repo.write_audit_event(
+        session,
+        workflow_id=wf.id,
+        stage=workflow_repo.ALL_STAGES[0],
+        summary=f"Workflow {wf.id} created (role={wf.role_title or 'unspecified'}).",
+        action_type=None,
+        actor_id=actor.actor_id,
+        actor_role=actor.actor_role,
+        after_snapshot={"workflow_id": wf.id, "role_title": wf.role_title},
+    )
+    return _to_summary(wf)
+
+
+@router.get(
+    "",
+    response_model=WorkflowListResponse,
+    summary="List workflows (paginated).",
+)
+def list_workflows(
+    session: SessionDep,
+    actor: ActorDep,
+    page: int = Query(1, ge=1),
+    page_size: int = Query(20, ge=1, le=100),
+) -> WorkflowListResponse:
+    rows, total = workflow_repo.list_workflows(
+        session, page=page, page_size=page_size
+    )
+    return WorkflowListResponse(
+        items=[_to_summary(r) for r in rows],
+        total=total,
+        page=page,
+        page_size=page_size,
+    )
 
 
 @router.get(
