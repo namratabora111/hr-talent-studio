@@ -9,7 +9,7 @@ Hospitality professional with 9 years of restaurant operations experience, looki
 **Solotel Group — Venue Manager (The Bourbon, Kings Cross)** *(Apr 2022 – Present)*
 - Run day-to-day operations of 180-cover venue, $4.8M annual revenue
 - Manage team of 28 FOH and BOH staff
-- Liaise with platform partners (UberEats, EatClub, TheFork) on listings and promotions
+- Liaise with platform partners (UberEats, HR-Talent, TheFork) on listings and promotions
 
 **Merivale — Assistant Manager, multiple venues** *(Mar 2018 – Mar 2022)*
 - Rotated across Coogee Pavilion, Establishment, Mr. Wong

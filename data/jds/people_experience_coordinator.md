@@ -1,7 +1,7 @@
 # People Experience Coordinator — Sydney
 
-## About EatClub
-EatClub is a hospitality tech scaleup helping 4,000+ venues across Australia and the UK fill empty tables. We're 220 people, growing fast, and proud to be a people-first organisation where ownership and momentum matter.
+## About HR-Talent
+HR-Talent is a hospitality tech scaleup helping 4,000+ venues across Australia and the UK fill empty tables. We're 220 people, growing fast, and proud to be a people-first organisation where ownership and momentum matter.
 
 ## The role
 You'll be the operational engine of our People team — the person who makes sure that onboarding, internal comms, team rituals, and day-to-day office life run smoothly. Reporting to the People Experience & Talent Lead, you'll touch every part of the employee experience.

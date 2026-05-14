@@ -1,4 +1,4 @@
-## EatClub Talent Studio - Project Rules
+## HR Talent Studio - Project Rules
 
 This project is independent from any MIDAS/DA-DESK codebase. Do not import assumptions, terminology, or implementation patterns from other repos unless explicitly requested.
 

@@ -16,7 +16,7 @@ _LOG_DIR = Path(__file__).resolve().parent.parent / "logs"
 _LOG_FILE = _LOG_DIR / "timings.log"
 _LOG_DIR.mkdir(exist_ok=True)
 
-_logger = logging.getLogger("eatclub.timing")
+_logger = logging.getLogger("hr-talent.timing")
 if not _logger.handlers:
     _logger.setLevel(logging.INFO)
     _handler = logging.FileHandler(_LOG_FILE, mode="a", encoding="utf-8")

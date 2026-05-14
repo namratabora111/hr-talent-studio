@@ -79,7 +79,7 @@ def report_pdf(session: Session, workflow_id: str) -> bytes:
     if wf is None:
         raise WorkflowNotFoundError(workflow_id)
 
-    sections: list[str] = [f"# EatClub Talent Studio — Workflow Report", ""]
+    sections: list[str] = [f"# HR Talent Studio — Workflow Report", ""]
     sections.append(f"**Workflow ID:** {workflow_id}")
     if wf.role_title:
         sections.append(f"**Role:** {wf.role_title}")

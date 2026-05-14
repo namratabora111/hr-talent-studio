@@ -1,5 +1,5 @@
-From: dave.harrington@eatclub.com.au
-To: people@eatclub.com.au
+From: dave.harrington@hr-talent.com.au
+To: people@hr-talent.com.au
 Subject: New role - need to get this out asap pls
 Sent: Sunday 11:47pm
 
@@ -9,7 +9,7 @@ ok finally getting around to writing this up sorry — been crazy week. need a R
 
 here's the gist - basically same as the existing RSM jd but i want to tighten it up. quick brain dump below, can you make it sound nice for the careers page?
 
-The role: someone to own around 60-80 restaurant accounts in Sydney metro. they'll be the face of eatclub to our venues, doing QBRs, growing revenue per partner, basically keeping our restaurants happy and onboarding new ones. lots of in-person meetings, definitely a "feet on the street" kind of role. needs their own car, sydney has terrible PT for venue runs.
+The role: someone to own around 60-80 restaurant accounts in Sydney metro. they'll be the face of hr-talent to our venues, doing QBRs, growing revenue per partner, basically keeping our restaurants happy and onboarding new ones. lots of in-person meetings, definitely a "feet on the street" kind of role. needs their own car, sydney has terrible PT for venue runs.
 
 who we want:
 - young energetic rockstar type who fits our culture, not someone who needs hand-holding. we're scrappy and move fast

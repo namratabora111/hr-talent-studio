@@ -31,7 +31,7 @@ def create_app() -> FastAPI:
         title=settings.api_title,
         version=settings.api_version,
         description=(
-            "EatClub Talent Studio API. Human-in-the-loop recruitment workflow:\n\n"
+            "HR Talent Studio API. Human-in-the-loop recruitment workflow:\n\n"
             "1. JD optimization\n2. Resume screening\n3. Interview kit\n4. Hiring decision\n5. Onboarding plan\n\n"
             "All write actions require an actor identity (`X-Actor-Id`, `X-Actor-Role`). "
             "Reject and override actions require a non-empty reason and produce audit timeline events."

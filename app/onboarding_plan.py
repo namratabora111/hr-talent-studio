@@ -11,7 +11,7 @@ from app.timing import timed
 
 _PROMPT_PATH = Path(__file__).resolve().parent.parent / "prompts" / "onboarding_plan.md"
 _TEAM_ROSTER_PATH = (
-    Path(__file__).resolve().parent.parent / "data" / "team_roster" / "eatclub_sydney_team.md"
+    Path(__file__).resolve().parent.parent / "data" / "team_roster" / "hr_talent_sydney_team.md"
 )
 
 

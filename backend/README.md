@@ -1,4 +1,4 @@
-# EatClub Talent Studio — Backend (FastAPI)
+# HR Talent Studio — Backend (FastAPI)
 
 Sprint 0 / Day 1 scaffold. Wraps existing `app/*.py` domain logic in a typed,
 auditable HTTP API for the Angular frontend.

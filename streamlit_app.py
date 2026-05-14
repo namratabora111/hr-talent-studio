@@ -1,4 +1,4 @@
-"""EatClub Talent Studio — Streamlit demo.
+"""HR Talent Studio — Streamlit demo.
 
 Run from project root:
     uv run streamlit run streamlit_app.py
@@ -35,12 +35,12 @@ PANEL_NOTES_PATH = DATA_DIR / "interview_notes" / "sarah_chen_panel_notes.md"
 
 
 st.set_page_config(
-    page_title="EatClub Talent Studio",
+    page_title="HR Talent Studio",
     page_icon="🍴",
     layout="wide",
 )
 
-# ----- EatClub-branded styling -----
+# ----- HR-Talent-branded styling -----
 st.markdown(
     """
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,7 +53,7 @@ st.markdown(
           color: #1A1A1A;
       }
 
-      /* Headings — serif display for a warmer EatClub feel */
+      /* Headings — serif display for a warmer HR-Talent feel */
       h1, h2, h3 {
           font-family: 'DM Serif Display', Georgia, serif !important;
           font-weight: 400 !important;
@@ -64,7 +64,7 @@ st.markdown(
       h3 { font-size: 1.25rem !important; }
 
       /* Brand header bar */
-      .eatclub-header {
+      .hr-talent-header {
           background: linear-gradient(135deg, #EBC832 0%, #E8E99D 100%);
           padding: 18px 24px;
           border-radius: 16px;
@@ -74,24 +74,24 @@ st.markdown(
           align-items: center;
           gap: 14px;
       }
-      .eatclub-header .logo {
+      .hr-talent-header .logo {
           font-size: 28px;
           line-height: 1;
       }
-      .eatclub-header .title {
+      .hr-talent-header .title {
           font-family: 'DM Serif Display', Georgia, serif;
           font-size: 26px;
           line-height: 1.1;
           color: #1A1A1A;
       }
-      .eatclub-header .subtitle {
+      .hr-talent-header .subtitle {
           font-family: 'Inter', sans-serif;
           font-size: 13px;
           color: #4a4a4a;
           margin-top: 2px;
       }
 
-      /* Buttons — softer, rounded, EatClub feel */
+      /* Buttons — softer, rounded, HR-Talent feel */
       .stButton > button {
           border-radius: 12px !important;
           border: 1px solid rgba(0,0,0,0.08) !important;
@@ -174,10 +174,10 @@ st.markdown(
 # ----- Branded header -----
 st.markdown(
     """
-    <div class="eatclub-header">
+    <div class="hr-talent-header">
       <div class="logo">🍴</div>
       <div>
-        <div class="title">EatClub Talent Studio</div>
+        <div class="title">HR Talent Studio</div>
         <div class="subtitle">AI-assisted recruitment workbench · built for the People Experience &amp; Talent Lead role</div>
       </div>
     </div>
@@ -329,7 +329,7 @@ with tab2:
         "JD source",
         options=[
             "Use polished JD from Tab 1",
-            "Pick a sample JD from EatClub's pipeline",
+            "Pick a sample JD from HR-Talent's pipeline",
             "Paste my own",
         ],
         horizontal=True,
@@ -350,7 +350,7 @@ with tab2:
         else:
             st.warning("No polished JD yet. Run Tab 1 first or pick another source.")
 
-    elif jd_source == "Pick a sample JD from EatClub's pipeline":
+    elif jd_source == "Pick a sample JD from HR-Talent's pipeline":
         sample_jds = load_jds()
         chosen = st.selectbox(
             "Sample roles",

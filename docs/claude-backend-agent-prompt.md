@@ -1,9 +1,9 @@
 # Claude Backend Agent Prompt
 
-You are implementing the FastAPI backend for EatClub Talent Studio.
+You are implementing the FastAPI backend for HR Talent Studio.
 
 ## Context
-- Repo: `eatclub-talent-studio`
+- Repo: `hr-talent-studio`
 - Source of truth: `docs/angular-migration-technical-draft.md`
 - Project rules: `AGENTS.md`
 - Frontend is implemented by a separate agent. Maintain strict API contracts.

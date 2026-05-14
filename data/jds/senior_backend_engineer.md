@@ -1,7 +1,7 @@
 # Senior Backend Engineer — Sydney
 
-## About EatClub
-EatClub is a hospitality tech platform connecting 2M+ diners with 4,000+ venues across Australia and the UK. We're a 220-person scaleup and recently ranked #11 on the Deloitte Tech Fast 50.
+## About HR-Talent
+HR-Talent is a hospitality tech platform connecting 2M+ diners with 4,000+ venues across Australia and the UK. We're a 220-person scaleup and recently ranked #11 on the Deloitte Tech Fast 50.
 
 ## The role
 You'll build the platform that powers real-time deals, dynamic pricing, and venue analytics. Reporting to the VP of Engineering, you'll own backend services end-to-end — from design through deployment to on-call.

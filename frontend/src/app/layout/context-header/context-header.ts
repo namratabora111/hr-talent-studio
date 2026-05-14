@@ -7,7 +7,7 @@ import { StageStatus } from '../../core/models/common.models';
   imports: [RouterLink],
   template: `
     <header class="header" role="banner">
-      <a class="header__brand" routerLink="/workflows" aria-label="EatClub Talent Studio home">
+      <a class="header__brand" routerLink="/workflows" aria-label="HR Talent Studio home">
         <span class="header__logo">🍴</span>
         <span class="header__name">Talent Studio</span>
       </a>

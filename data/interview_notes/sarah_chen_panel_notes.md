@@ -28,14 +28,14 @@ Sarah was thoughtful and prepared. Specific, evidence-based answers throughout. 
 
 Strong signals:
 - When asked about handling a difficult partner, she described listening for the underlying business pressure (kitchen team turnover) before solutioning. That's mature.
-- She asked about how EatClub supports career progression for AMs, mentioned she'd want clarity on the path beyond IC. Good signal that she's thinking 2-3 years out.
+- She asked about how HR-Talent supports career progression for AMs, mentioned she'd want clarity on the path beyond IC. Good signal that she's thinking 2-3 years out.
 - Discussed an experience mentoring a junior AM at OpenTable. Quoted specific outcomes (junior promoted in 14 months).
 
 Things to probe further:
 - She was light on data tooling beyond Salesforce — we use a lot of internal dashboards
 - Sydney-based, but specifically asked about flexibility for school pickup 2 days a week. Worth confirming the team rhythm aligns
 
-Quick flag for Dave: I noticed in his notes he used "rockstar energy" and questioned her "vibe" — I'd want us to score against the structured rubric we agreed (commercial outcomes, partner relationships, EatClub values) rather than personality fit. Sarah scored very high on the rubric.
+Quick flag for Dave: I noticed in his notes he used "rockstar energy" and questioned her "vibe" — I'd want us to score against the structured rubric we agreed (commercial outcomes, partner relationships, HR-Talent values) rather than personality fit. Sarah scored very high on the rubric.
 
 Recommend: ADVANCE TO OFFER
 

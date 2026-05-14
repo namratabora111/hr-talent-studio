@@ -1,7 +1,7 @@
 [project]
-name = "eatclub-talent-studio-backend"
+name = "hr-talent-studio-backend"
 version = "0.1.0"
-description = "FastAPI backend for EatClub Talent Studio (HITL recruitment copilot)."
+description = "FastAPI backend for HR Talent Studio (HITL recruitment copilot)."
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115",

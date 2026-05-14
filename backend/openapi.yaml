@@ -1,8 +1,8 @@
 # Generated from FastAPI app. Do not edit by hand — run scripts/export_openapi.py.
 openapi: 3.1.0
 info:
-  title: EatClub Talent Studio API
-  description: 'EatClub Talent Studio API. Human-in-the-loop recruitment workflow:
+  title: HR Talent Studio API
+  description: 'HR Talent Studio API. Human-in-the-loop recruitment workflow:
 
 
     1. JD optimization

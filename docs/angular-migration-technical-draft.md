@@ -1,4 +1,4 @@
-# EatClub Talent Studio
+# HR Talent Studio
 ## Angular + HITL Technical Draft (Implementation Handoff)
 
 Date: 2026-04-30

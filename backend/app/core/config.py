@@ -16,13 +16,13 @@ BACKEND_ROOT = Path(__file__).resolve().parents[2]
 
 @dataclass(frozen=True)
 class Settings:
-    api_title: str = "EatClub Talent Studio API"
+    api_title: str = "HR Talent Studio API"
     api_version: str = "0.1.0"
     api_prefix: str = "/api/v1"
 
     database_url: str = field(
         default_factory=lambda: os.environ.get(
-            "DATABASE_URL", f"sqlite:///{BACKEND_ROOT / 'eatclub.db'}"
+            "DATABASE_URL", f"sqlite:///{BACKEND_ROOT / 'hr-talent.db'}"
         )
     )
 

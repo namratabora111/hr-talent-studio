@@ -20,7 +20,7 @@ _FORMAT = "%(asctime)s  %(levelname)-7s  %(name)s  %(message)s"
 
 
 def configure_logging(level: str = "INFO") -> None:
-    root = logging.getLogger("eatclub.backend")
+    root = logging.getLogger("hr-talent.backend")
     if root.handlers:
         return
     root.setLevel(level.upper())
@@ -36,7 +36,7 @@ def configure_logging(level: str = "INFO") -> None:
 
 
 def get_logger(name: str) -> logging.Logger:
-    return logging.getLogger(f"eatclub.backend.{name}")
+    return logging.getLogger(f"hr-talent.backend.{name}")
 
 
 def log_file_path() -> Path:

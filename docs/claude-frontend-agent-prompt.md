@@ -1,9 +1,9 @@
 # Claude Frontend Agent Prompt
 
-You are implementing the Angular frontend for EatClub Talent Studio.
+You are implementing the Angular frontend for HR Talent Studio.
 
 ## Context
-- Repo: `eatclub-talent-studio`
+- Repo: `hr-talent-studio`
 - Source of truth: `docs/angular-migration-technical-draft.md`
 - Project rules: `AGENTS.md`
 - Backend is implemented by a separate agent. Assume OpenAPI contract-first collaboration.

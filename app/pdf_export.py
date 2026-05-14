@@ -1,4 +1,4 @@
-"""Render simple markdown-style content to a branded EatClub PDF.
+"""Render simple markdown-style content to a branded HR-Talent PDF.
 
 Pure-Python (fpdf2) — no system dependencies. Handles headings (#, ##, ###),
 bullet lists (- or *), bold (**text**), italics (*text*), blockquotes (>),
@@ -12,14 +12,14 @@ from io import BytesIO
 
 from fpdf import FPDF
 
-# EatClub palette
+# HR-Talent palette
 CREAM = (241, 236, 218)       # #F1ECDA — page background
 MUSTARD = (235, 200, 50)      # #EBC832 — accent line
 INK = (26, 26, 26)            # #1A1A1A — body text
 MUTED = (90, 90, 90)          # secondary text
 
 
-class _EatClubPDF(FPDF):
+class _HR-TalentPDF(FPDF):
     def __init__(self, title: str) -> None:
         super().__init__(format="A4", unit="mm")
         self.title_text = _normalise_for_pdf(title)
@@ -36,7 +36,7 @@ class _EatClubPDF(FPDF):
         self.set_xy(18, 4)
         self.set_font("Helvetica", "B", 10)
         self.set_text_color(*INK)
-        self.cell(0, 6, "EatClub Talent Studio", new_x="LMARGIN", new_y="NEXT")
+        self.cell(0, 6, "HR Talent Studio", new_x="LMARGIN", new_y="NEXT")
 
         self.set_font("Helvetica", "", 8)
         self.set_text_color(*MUTED)
@@ -110,7 +110,7 @@ def _normalise_for_pdf(text: str) -> str:
 
 
 def markdown_to_pdf_bytes(markdown_text: str, title: str = "Document") -> bytes:
-    pdf = _EatClubPDF(title=title)
+    pdf = _HR-TalentPDF(title=title)
     pdf.set_text_color(*INK)
 
     for raw_line in markdown_text.splitlines():
@@ -173,7 +173,7 @@ def markdown_to_pdf_bytes(markdown_text: str, title: str = "Document") -> bytes:
 
 def text_to_pdf_bytes(plain_text: str, title: str = "Document") -> bytes:
     """Render plain text (e.g. an email) without markdown parsing."""
-    pdf = _EatClubPDF(title=title)
+    pdf = _HR-TalentPDF(title=title)
     pdf.set_text_color(*INK)
     pdf.set_font("Helvetica", "", 10)
     width = pdf.epw  # effective page width (page width minus left+right margins)
